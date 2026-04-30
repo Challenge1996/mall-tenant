@@ -1,0 +1,79 @@
+syntax = "v1"
+
+info (
+    title: "多商户电商SaaS管理平台 - 平台端API"
+    desc: "平台端管理员登录、个人信息管理等接口"
+    version: "1.0.0"
+    author: "mall-tenant"
+)
+
+type LoginReq {
+    Username string `json:"username" validate:"required"`
+    Password string `json:"password" validate:"required"`
+}
+
+type LoginResp {
+    Code    int    `json:"code"`
+    Message string `json:"message"`
+    Data    struct {
+        Token     string `json:"token"`
+        ExpiresIn int64  `json:"expiresIn"`
+    } `json:"data"`
+}
+
+type LogoutResp {
+    Code    int    `json:"code"`
+    Message string `json:"message"`
+}
+
+type AdminInfoResp {
+    Code    int    `json:"code"`
+    Message string `json:"message"`
+    Data    struct {
+        Id       int64  `json:"id"`
+        Username string `json:"username"`
+        Nickname string `json:"nickname"`
+        Avatar   string `json:"avatar"`
+        Phone    string `json:"phone"`
+        Email    string `json:"email"`
+    } `json:"data"`
+}
+
+type UpdateAdminInfoReq {
+    Nickname string `json:"nickname"`
+    Avatar   string `json:"avatar"`
+    Phone    string `json:"phone"`
+    Email    string `json:"email"`
+}
+
+type UpdateAdminInfoResp {
+    Code    int    `json:"code"`
+    Message string `json:"message"`
+}
+
+type UpdatePasswordReq {
+    OldPassword string `json:"oldPassword" validate:"required"`
+    NewPassword string `json:"newPassword" validate:"required"`
+}
+
+type UpdatePasswordResp {
+    Code    int    `json:"code"`
+    Message string `json:"message"`
+}
+
+service platform {
+    @handler LoginHandler
+    post /api/platform/login (LoginReq) returns (LoginResp)
+
+    @handler LogoutHandler
+    post /api/platform/logout returns (LogoutResp)
+
+    @handler GetAdminInfoHandler
+    get /api/platform/admin/info returns (AdminInfoResp)
+
+    @handler UpdateAdminInfoHandler
+    put /api/platform/admin/info (UpdateAdminInfoReq) returns (UpdateAdminInfoResp)
+
+    @handler UpdatePasswordHandler
+    put /api/platform/admin/password (UpdatePasswordReq) returns (UpdatePasswordResp)
+}
