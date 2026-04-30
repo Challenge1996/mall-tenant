@@ -2,7 +2,6 @@ package logic
 
 import (
 	"context"
-	"database/sql"
 	"time"
 
 	"mall-tenant/backend/internal/svc"

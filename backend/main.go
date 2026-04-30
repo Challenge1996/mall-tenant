@@ -28,36 +28,56 @@ func main() {
 	ctx := svc.NewServiceContext(c)
 
 	server.AddRoute(rest.Route{
-		Method:  'POST',
+		Method:  http.MethodPost,
 		Path:    "/api/platform/login",
 		Handler: handler.LoginHandler(ctx),
 	})
 
 	jwtMiddleware := middleware.NewJwtMiddleware(c.Auth.AccessSecret)
 
-	server.AddRoute(rest.Route{
-		Method:  'POST',
-		Path:    "/api/platform/logout",
-		Handler: handler.LogoutHandler(ctx),
-	}, rest.WithMiddleware(jwtMiddleware.Handle))
+	server.AddRoutes(
+		rest.WithMiddleware(
+			jwtMiddleware.Middleware(),
+			rest.Route{
+				Method:  http.MethodPost,
+				Path:    "/api/platform/logout",
+				Handler: handler.LogoutHandler(ctx),
+			},
+		),
+	)
 
-	server.AddRoute(rest.Route{
-		Method:  'GET',
-		Path:    "/api/platform/admin/info",
-		Handler: handler.GetAdminInfoHandler(ctx),
-	}, rest.WithMiddleware(jwtMiddleware.Handle))
+	server.AddRoutes(
+		rest.WithMiddleware(
+			jwtMiddleware.Middleware(),
+			rest.Route{
+				Method:  http.MethodGet,
+				Path:    "/api/platform/admin/info",
+				Handler: handler.GetAdminInfoHandler(ctx),
+			},
+		),
+	)
 
-	server.AddRoute(rest.Route{
-		Method:  'PUT',
-		Path:    "/api/platform/admin/info",
-		Handler: handler.UpdateAdminInfoHandler(ctx),
-	}, rest.WithMiddleware(jwtMiddleware.Handle))
+	server.AddRoutes(
+		rest.WithMiddleware(
+			jwtMiddleware.Middleware(),
+			rest.Route{
+				Method:  http.MethodPut,
+				Path:    "/api/platform/admin/info",
+				Handler: handler.UpdateAdminInfoHandler(ctx),
+			},
+		),
+	)
 
-	server.AddRoute(rest.Route{
-		Method:  'PUT',
-		Path:    "/api/platform/admin/password",
-		Handler: handler.UpdatePasswordHandler(ctx),
-	}, rest.WithMiddleware(jwtMiddleware.Handle))
+	server.AddRoutes(
+		rest.WithMiddleware(
+			jwtMiddleware.Middleware(),
+			rest.Route{
+				Method:  http.MethodPut,
+				Path:    "/api/platform/admin/password",
+				Handler: handler.UpdatePasswordHandler(ctx),
+			},
+		),
+	)
 
 	server.Use(func(next http.HandlerFunc) http.HandlerFunc {
 		return func(w http.ResponseWriter, r *http.Request) {

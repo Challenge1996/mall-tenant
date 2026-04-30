@@ -1,6 +1,6 @@
 Name: platform-api
 Host: 0.0.0.0
-Port: 8080
+Port: 18080
 
 Log:
   Mode: file
@@ -10,7 +10,7 @@ Log:
   KeepDays: 7
 
 MySQL:
-  DataSource: root:password@tcp(127.0.0.1:3306)/mall_tenant?charset=utf8mb4&parseTime=true&loc=Asia%2FShanghai
+  DataSource: root:123456@tcp(127.0.0.1:3306)/mall_tenant?charset=utf8mb4&parseTime=true&loc=Asia%2FShanghai
 
 Auth:
   AccessSecret: mall-tenant-jwt-secret-key-2024
