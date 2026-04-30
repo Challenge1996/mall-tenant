@@ -23,11 +23,11 @@ func NewGetTenantListLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Get
 }
 
 type GetTenantListReq struct {
-	Page         int64  `form:"page"`
-	PageSize     int64  `form:"pageSize"`
-	ShopName     string `form:"shopName"`
-	ContactPhone string `form:"contactPhone"`
-	ShopStatus   *int64 `form:"shopStatus"`
+	Page         int64  `form:"page,default=1"`
+	PageSize     int64  `form:"pageSize,default=10"`
+	ShopName     string `form:"shopName,optional"`
+	ContactPhone string `form:"contactPhone,optional"`
+	ShopStatus   *int64 `form:"shopStatus,optional"`
 }
 
 type TenantListItem struct {

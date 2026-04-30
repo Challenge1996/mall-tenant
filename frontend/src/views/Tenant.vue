@@ -314,6 +314,12 @@ const fetchTenantList = async () => {
     if (params.shopStatus === null) {
       delete params.shopStatus
     }
+    if (params.shopName === '') {
+      delete params.shopName
+    }
+    if (params.contactPhone === '') {
+      delete params.contactPhone
+    }
     const res = await getTenantList(params)
     tableData.value = res.data.list
     pagination.total = res.data.total
