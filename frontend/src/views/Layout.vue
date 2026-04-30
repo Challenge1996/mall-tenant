@@ -16,6 +16,10 @@
           <el-icon><Odometer /></el-icon>
           <span>仪表盘</span>
         </el-menu-item>
+        <el-menu-item index="/tenant">
+          <el-icon><OfficeBuilding /></el-icon>
+          <span>商户管理</span>
+        </el-menu-item>
         <el-menu-item index="/profile">
           <el-icon><User /></el-icon>
           <span>个人信息</span>
@@ -63,6 +67,14 @@ import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessageBox } from 'element-plus'
 import { useUserStore } from '@/store/user'
+import { 
+  Odometer, 
+  OfficeBuilding, 
+  User, 
+  UserFilled, 
+  ArrowDown, 
+  SwitchButton 
+} from '@element-plus/icons-vue'
 
 const route = useRoute()
 const router = useRouter()

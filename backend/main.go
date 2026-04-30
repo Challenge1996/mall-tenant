@@ -79,6 +79,72 @@ func main() {
 		),
 	)
 
+	server.AddRoutes(
+		rest.WithMiddleware(
+			jwtMiddleware.Middleware(),
+			rest.Route{
+				Method:  http.MethodPost,
+				Path:    "/api/platform/tenant",
+				Handler: handler.CreateTenantHandler(ctx),
+			},
+		),
+	)
+
+	server.AddRoutes(
+		rest.WithMiddleware(
+			jwtMiddleware.Middleware(),
+			rest.Route{
+				Method:  http.MethodPut,
+				Path:    "/api/platform/tenant",
+				Handler: handler.UpdateTenantHandler(ctx),
+			},
+		),
+	)
+
+	server.AddRoutes(
+		rest.WithMiddleware(
+			jwtMiddleware.Middleware(),
+			rest.Route{
+				Method:  http.MethodGet,
+				Path:    "/api/platform/tenant/list",
+				Handler: handler.GetTenantListHandler(ctx),
+			},
+		),
+	)
+
+	server.AddRoutes(
+		rest.WithMiddleware(
+			jwtMiddleware.Middleware(),
+			rest.Route{
+				Method:  http.MethodGet,
+				Path:    "/api/platform/tenant/:id",
+				Handler: handler.GetTenantDetailHandler(ctx),
+			},
+		),
+	)
+
+	server.AddRoutes(
+		rest.WithMiddleware(
+			jwtMiddleware.Middleware(),
+			rest.Route{
+				Method:  http.MethodPut,
+				Path:    "/api/platform/tenant/status",
+				Handler: handler.UpdateTenantStatusHandler(ctx),
+			},
+		),
+	)
+
+	server.AddRoutes(
+		rest.WithMiddleware(
+			jwtMiddleware.Middleware(),
+			rest.Route{
+				Method:  http.MethodDelete,
+				Path:    "/api/platform/tenant/:id",
+				Handler: handler.DeleteTenantHandler(ctx),
+			},
+		),
+	)
+
 	server.Use(func(next http.HandlerFunc) http.HandlerFunc {
 		return func(w http.ResponseWriter, r *http.Request) {
 			w.Header().Set("Access-Control-Allow-Origin", "*")

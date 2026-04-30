@@ -2,7 +2,7 @@ syntax = "v1"
 
 info (
     title: "多商户电商SaaS管理平台 - 平台端API"
-    desc: "平台端管理员登录、个人信息管理等接口"
+    desc: "平台端管理员登录、个人信息管理、商户管理等接口"
     version: "1.0.0"
     author: "mall-tenant"
 )
@@ -61,6 +61,126 @@ type UpdatePasswordResp {
     Message string `json:"message"`
 }
 
+type CreateTenantReq {
+    ShopName        string `json:"shopName" validate:"required"`
+    ValidFrom       string `json:"validFrom" validate:"required"`
+    ValidTo         string `json:"validTo" validate:"required"`
+    ContactName     string `json:"contactName" validate:"required"`
+    ContactPhone    string `json:"contactPhone" validate:"required"`
+    ContactEmail    string `json:"contactEmail"`
+    ShopAddress     string `json:"shopAddress"`
+    BusinessLicense string `json:"businessLicense"`
+    ShopLogo        string `json:"shopLogo"`
+    Description     string `json:"description"`
+}
+
+type CreateTenantResp {
+    Code    int    `json:"code"`
+    Message string `json:"message"`
+    Data    struct {
+        TenantId string `json:"tenantId"`
+    } `json:"data"`
+}
+
+type UpdateTenantReq {
+    Id              int64  `json:"id" validate:"required"`
+    ShopName        string `json:"shopName"`
+    ValidFrom       string `json:"validFrom"`
+    ValidTo         string `json:"validTo"`
+    ContactName     string `json:"contactName"`
+    ContactPhone    string `json:"contactPhone"`
+    ContactEmail    string `json:"contactEmail"`
+    ShopAddress     string `json:"shopAddress"`
+    BusinessLicense string `json:"businessLicense"`
+    ShopLogo        string `json:"shopLogo"`
+    Description     string `json:"description"`
+}
+
+type UpdateTenantResp {
+    Code    int    `json:"code"`
+    Message string `json:"message"`
+}
+
+type GetTenantListReq {
+    Page         int64  `form:"page,default=1"`
+    PageSize     int64  `form:"pageSize,default=10"`
+    ShopName     string `form:"shopName"`
+    ContactPhone string `form:"contactPhone"`
+    ShopStatus   *int64 `form:"shopStatus"`
+}
+
+type GetTenantListResp {
+    Code    int    `json:"code"`
+    Message string `json:"message"`
+    Data    struct {
+        List []struct {
+            Id              int64  `json:"id"`
+            TenantId        string `json:"tenantId"`
+            ShopName        string `json:"shopName"`
+            ShopStatus      int64  `json:"shopStatus"`
+            ValidFrom       string `json:"validFrom"`
+            ValidTo         string `json:"validTo"`
+            ContactName     string `json:"contactName"`
+            ContactPhone    string `json:"contactPhone"`
+            ContactEmail    string `json:"contactEmail"`
+            ShopAddress     string `json:"shopAddress"`
+            BusinessLicense string `json:"businessLicense"`
+            ShopLogo        string `json:"shopLogo"`
+            Description     string `json:"description"`
+            CreatedAt       string `json:"createdAt"`
+            UpdatedAt       string `json:"updatedAt"`
+        } `json:"list"`
+        Total int64 `json:"total"`
+        Page  int64 `json:"page"`
+        PageSize int64 `json:"pageSize"`
+    } `json:"data"`
+}
+
+type GetTenantDetailReq {
+    Id int64 `path:"id"`
+}
+
+type GetTenantDetailResp {
+    Code    int    `json:"code"`
+    Message string `json:"message"`
+    Data    struct {
+        Id              int64  `json:"id"`
+        TenantId        string `json:"tenantId"`
+        ShopName        string `json:"shopName"`
+        ShopStatus      int64  `json:"shopStatus"`
+        ValidFrom       string `json:"validFrom"`
+        ValidTo         string `json:"validTo"`
+        ContactName     string `json:"contactName"`
+        ContactPhone    string `json:"contactPhone"`
+        ContactEmail    string `json:"contactEmail"`
+        ShopAddress     string `json:"shopAddress"`
+        BusinessLicense string `json:"businessLicense"`
+        ShopLogo        string `json:"shopLogo"`
+        Description     string `json:"description"`
+        CreatedAt       string `json:"createdAt"`
+        UpdatedAt       string `json:"updatedAt"`
+    } `json:"data"`
+}
+
+type UpdateTenantStatusReq {
+    Id         int64 `json:"id" validate:"required"`
+    ShopStatus int64 `json:"shopStatus" validate:"required"`
+}
+
+type UpdateTenantStatusResp {
+    Code    int    `json:"code"`
+    Message string `json:"message"`
+}
+
+type DeleteTenantReq {
+    Id int64 `path:"id"`
+}
+
+type DeleteTenantResp {
+    Code    int    `json:"code"`
+    Message string `json:"message"`
+}
+
 service platform {
     @handler LoginHandler
     post /api/platform/login (LoginReq) returns (LoginResp)
@@ -76,4 +196,22 @@ service platform {
 
     @handler UpdatePasswordHandler
     put /api/platform/admin/password (UpdatePasswordReq) returns (UpdatePasswordResp)
+
+    @handler CreateTenantHandler
+    post /api/platform/tenant (CreateTenantReq) returns (CreateTenantResp)
+
+    @handler UpdateTenantHandler
+    put /api/platform/tenant (UpdateTenantReq) returns (UpdateTenantResp)
+
+    @handler GetTenantListHandler
+    get /api/platform/tenant/list (GetTenantListReq) returns (GetTenantListResp)
+
+    @handler GetTenantDetailHandler
+    get /api/platform/tenant/:id (GetTenantDetailReq) returns (GetTenantDetailResp)
+
+    @handler UpdateTenantStatusHandler
+    put /api/platform/tenant/status (UpdateTenantStatusReq) returns (UpdateTenantStatusResp)
+
+    @handler DeleteTenantHandler
+    delete /api/platform/tenant/:id (DeleteTenantReq) returns (DeleteTenantResp)
 }

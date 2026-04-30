@@ -295,9 +295,202 @@ Authorization: Bearer {token}
 | 后端API | 8080 | Go-Zero HTTP服务 |
 | 前端Web | 3000 | Vite开发服务器 |
 
+## 商户管理API接口详情
+
+### 1. 新增商户
+
+**请求**: `POST /api/platform/tenant`
+
+**请求头**:
+```
+Authorization: Bearer {token}
+Content-Type: application/json
+```
+
+**请求体**:
+```json
+{
+  "shopName": "测试店铺",
+  "validFrom": "2024-01-01",
+  "validTo": "2024-12-31",
+  "contactName": "张三",
+  "contactPhone": "13800138000",
+  "contactEmail": "test@example.com",
+  "shopAddress": "北京市朝阳区xxx街道xxx号",
+  "businessLicense": "91110000MA00xxxxxx",
+  "shopLogo": "https://example.com/logo.png",
+  "description": "这是一家测试店铺"
+}
+```
+
+**响应**:
+```json
+{
+  "code": 200,
+  "message": "创建成功",
+  "data": {
+    "tenantId": "MT00000001"
+  }
+}
+```
+
+### 2. 编辑商户
+
+**请求**: `PUT /api/platform/tenant`
+
+**请求头**:
+```
+Authorization: Bearer {token}
+Content-Type: application/json
+```
+
+**请求体**:
+```json
+{
+  "id": 1,
+  "shopName": "更新后的店铺名称",
+  "contactPhone": "13900139000"
+}
+```
+
+**响应**:
+```json
+{
+  "code": 200,
+  "message": "更新成功"
+}
+```
+
+### 3. 商户列表查询
+
+**请求**: `GET /api/platform/tenant/list?page=1&pageSize=10&shopName=测试&shopStatus=1`
+
+**请求头**:
+```
+Authorization: Bearer {token}
+```
+
+**查询参数**:
+| 参数名 | 类型 | 必填 | 说明 |
+|-------|------|------|------|
+| page | int | 否 | 页码，默认1 |
+| pageSize | int | 否 | 每页数量，默认10 |
+| shopName | string | 否 | 店铺名称（模糊搜索） |
+| contactPhone | string | 否 | 联系电话（模糊搜索） |
+| shopStatus | int | 否 | 店铺状态：0-禁用，1-启用 |
+
+**响应**:
+```json
+{
+  "code": 200,
+  "message": "查询成功",
+  "data": {
+    "list": [
+      {
+        "id": 1,
+        "tenantId": "MT00000001",
+        "shopName": "测试店铺",
+        "shopStatus": 1,
+        "validFrom": "2024-01-01",
+        "validTo": "2024-12-31",
+        "contactName": "张三",
+        "contactPhone": "13800138000",
+        "contactEmail": "test@example.com",
+        "shopAddress": "北京市朝阳区xxx街道xxx号",
+        "businessLicense": "91110000MA00xxxxxx",
+        "shopLogo": "https://example.com/logo.png",
+        "description": "这是一家测试店铺",
+        "createdAt": "2024-01-01 10:00:00",
+        "updatedAt": "2024-01-01 10:00:00"
+      }
+    ],
+    "total": 1,
+    "page": 1,
+    "pageSize": 10
+  }
+}
+```
+
+### 4. 商户详情查询
+
+**请求**: `GET /api/platform/tenant/1`
+
+**请求头**:
+```
+Authorization: Bearer {token}
+```
+
+**响应**:
+```json
+{
+  "code": 200,
+  "message": "查询成功",
+  "data": {
+    "id": 1,
+    "tenantId": "MT00000001",
+    "shopName": "测试店铺",
+    "shopStatus": 1,
+    "validFrom": "2024-01-01",
+    "validTo": "2024-12-31",
+    "contactName": "张三",
+    "contactPhone": "13800138000",
+    "contactEmail": "test@example.com",
+    "shopAddress": "北京市朝阳区xxx街道xxx号",
+    "businessLicense": "91110000MA00xxxxxx",
+    "shopLogo": "https://example.com/logo.png",
+    "description": "这是一家测试店铺",
+    "createdAt": "2024-01-01 10:00:00",
+    "updatedAt": "2024-01-01 10:00:00"
+  }
+}
+```
+
+### 5. 启用/禁用商户
+
+**请求**: `PUT /api/platform/tenant/status`
+
+**请求头**:
+```
+Authorization: Bearer {token}
+Content-Type: application/json
+```
+
+**请求体**:
+```json
+{
+  "id": 1,
+  "shopStatus": 0
+}
+```
+
+**响应**:
+```json
+{
+  "code": 200,
+  "message": "商户已禁用"
+}
+```
+
+### 6. 删除商户
+
+**请求**: `DELETE /api/platform/tenant/1`
+
+**请求头**:
+```
+Authorization: Bearer {token}
+```
+
+**响应**:
+```json
+{
+  "code": 200,
+  "message": "删除成功"
+}
+```
+
 ## 后续开发计划
 
-- [ ] 商户管理模块
+- [x] 商户管理模块
 - [ ] 商品管理模块
 - [ ] 订单管理模块
 - [ ] 数据分析模块

@@ -20,6 +20,12 @@ const routes = [
         meta: { title: '仪表盘', requiresAuth: true }
       },
       {
+        path: 'tenant',
+        name: 'Tenant',
+        component: () => import('@/views/Tenant.vue'),
+        meta: { title: '商户管理', requiresAuth: true }
+      },
+      {
         path: 'profile',
         name: 'Profile',
         component: () => import('@/views/Profile.vue'),
