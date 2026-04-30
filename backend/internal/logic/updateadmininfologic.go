@@ -25,15 +25,15 @@ func NewUpdateAdminInfoLogic(ctx context.Context, svcCtx *svc.ServiceContext) *U
 }
 
 type UpdateAdminInfoReq struct {
-	Nickname string
-	Avatar   string
-	Phone    string
-	Email    string
+	Nickname string `json:"nickname"`
+	Avatar   string `json:"avatar"`
+	Phone    string `json:"phone"`
+	Email    string `json:"email"`
 }
 
 type UpdateAdminInfoResp struct {
-	Code    int
-	Message string
+	Code    int    `json:"code"`
+	Message string `json:"message"`
 }
 
 func (l *UpdateAdminInfoLogic) UpdateAdminInfo(req *UpdateAdminInfoReq) (*UpdateAdminInfoResp, error) {

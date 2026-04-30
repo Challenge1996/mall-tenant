@@ -25,19 +25,19 @@ func NewLoginLogic(ctx context.Context, svcCtx *svc.ServiceContext) *LoginLogic 
 }
 
 type LoginReq struct {
-	Username string
-	Password string
+	Username string `json:"username"`
+	Password string `json:"password"`
 }
 
 type LoginRespData struct {
-	Token     string
-	ExpiresIn int64
+	Token     string `json:"token"`
+	ExpiresIn int64  `json:"expiresIn"`
 }
 
 type LoginResp struct {
-	Code    int
-	Message string
-	Data    *LoginRespData
+	Code    int            `json:"code"`
+	Message string         `json:"message"`
+	Data    *LoginRespData `json:"data"`
 }
 
 func (l *LoginLogic) Login(req *LoginReq) (*LoginResp, error) {

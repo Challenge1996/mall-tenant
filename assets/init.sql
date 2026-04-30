@@ -21,4 +21,4 @@ CREATE TABLE IF NOT EXISTS `admin` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='管理员表';
 
 INSERT INTO `admin` (`username`, `password`, `nickname`, `phone`, `email`, `status`) VALUES
-('admin', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5E', '超级管理员', '13800138000', 'admin@mall-tenant.com', 1);
+('admin', '$2a$10$I1yQg3N1nEX8NGLpYXS7fu2lNUhVEy./s0xFtN/smBknKzdnPvRXW', '超级管理员', '13800138000', 'admin@mall-tenant.com', 1);

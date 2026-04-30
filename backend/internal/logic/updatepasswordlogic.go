@@ -25,13 +25,13 @@ func NewUpdatePasswordLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Up
 }
 
 type UpdatePasswordReq struct {
-	OldPassword string
-	NewPassword string
+	OldPassword string `json:"oldPassword"`
+	NewPassword string `json:"newPassword"`
 }
 
 type UpdatePasswordResp struct {
-	Code    int
-	Message string
+	Code    int    `json:"code"`
+	Message string `json:"message"`
 }
 
 func (l *UpdatePasswordLogic) UpdatePassword(req *UpdatePasswordReq) (*UpdatePasswordResp, error) {

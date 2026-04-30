@@ -25,18 +25,18 @@ func NewGetAdminInfoLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetA
 }
 
 type AdminInfoRespData struct {
-	Id       int64
-	Username string
-	Nickname string
-	Avatar   string
-	Phone    string
-	Email    string
+	Id       int64  `json:"id"`
+	Username string `json:"username"`
+	Nickname string `json:"nickname"`
+	Avatar   string `json:"avatar"`
+	Phone    string `json:"phone"`
+	Email    string `json:"email"`
 }
 
 type AdminInfoResp struct {
-	Code    int
-	Message string
-	Data    *AdminInfoRespData
+	Code    int               `json:"code"`
+	Message string            `json:"message"`
+	Data    *AdminInfoRespData `json:"data"`
 }
 
 func (l *GetAdminInfoLogic) GetAdminInfo() (*AdminInfoResp, error) {
