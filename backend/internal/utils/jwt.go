@@ -11,14 +11,15 @@ type JwtToken struct {
 	ExpiresIn int64
 }
 
-func GenerateToken(userId int64, secret string, expireSeconds int64) (*JwtToken, error) {
+func GenerateToken(userId int64, tenantId string, secret string, expireSeconds int64) (*JwtToken, error) {
 	now := time.Now().Unix()
 	expiresAt := now + expireSeconds
 
 	claims := jwt.MapClaims{
-		"userId": userId,
-		"exp":    expiresAt,
-		"iat":    now,
+		"userId":   userId,
+		"tenantId": tenantId,
+		"exp":      expiresAt,
+		"iat":      now,
 	}
 
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)

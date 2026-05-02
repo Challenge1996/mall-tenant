@@ -34,10 +34,11 @@ func main() {
 	})
 
 	jwtMiddleware := middleware.NewJwtMiddleware(c.Auth.AccessSecret)
+	tenantMiddleware := middleware.NewTenantMiddleware(c.Auth.AccessSecret)
 
 	server.AddRoutes(
-		rest.WithMiddleware(
-			jwtMiddleware.Middleware(),
+		rest.WithMiddlewares(
+			[]rest.Middleware{tenantMiddleware.Middleware(), jwtMiddleware.Middleware()},
 			rest.Route{
 				Method:  http.MethodPost,
 				Path:    "/api/platform/logout",
@@ -47,8 +48,8 @@ func main() {
 	)
 
 	server.AddRoutes(
-		rest.WithMiddleware(
-			jwtMiddleware.Middleware(),
+		rest.WithMiddlewares(
+			[]rest.Middleware{tenantMiddleware.Middleware(), jwtMiddleware.Middleware()},
 			rest.Route{
 				Method:  http.MethodGet,
 				Path:    "/api/platform/admin/info",
@@ -58,8 +59,8 @@ func main() {
 	)
 
 	server.AddRoutes(
-		rest.WithMiddleware(
-			jwtMiddleware.Middleware(),
+		rest.WithMiddlewares(
+			[]rest.Middleware{tenantMiddleware.Middleware(), jwtMiddleware.Middleware()},
 			rest.Route{
 				Method:  http.MethodPut,
 				Path:    "/api/platform/admin/info",
@@ -69,8 +70,8 @@ func main() {
 	)
 
 	server.AddRoutes(
-		rest.WithMiddleware(
-			jwtMiddleware.Middleware(),
+		rest.WithMiddlewares(
+			[]rest.Middleware{tenantMiddleware.Middleware(), jwtMiddleware.Middleware()},
 			rest.Route{
 				Method:  http.MethodPut,
 				Path:    "/api/platform/admin/password",
@@ -80,8 +81,8 @@ func main() {
 	)
 
 	server.AddRoutes(
-		rest.WithMiddleware(
-			jwtMiddleware.Middleware(),
+		rest.WithMiddlewares(
+			[]rest.Middleware{tenantMiddleware.Middleware(), jwtMiddleware.Middleware()},
 			rest.Route{
 				Method:  http.MethodPost,
 				Path:    "/api/platform/tenant",
@@ -91,8 +92,8 @@ func main() {
 	)
 
 	server.AddRoutes(
-		rest.WithMiddleware(
-			jwtMiddleware.Middleware(),
+		rest.WithMiddlewares(
+			[]rest.Middleware{tenantMiddleware.Middleware(), jwtMiddleware.Middleware()},
 			rest.Route{
 				Method:  http.MethodPut,
 				Path:    "/api/platform/tenant",
@@ -102,8 +103,8 @@ func main() {
 	)
 
 	server.AddRoutes(
-		rest.WithMiddleware(
-			jwtMiddleware.Middleware(),
+		rest.WithMiddlewares(
+			[]rest.Middleware{tenantMiddleware.Middleware(), jwtMiddleware.Middleware()},
 			rest.Route{
 				Method:  http.MethodGet,
 				Path:    "/api/platform/tenant/list",
@@ -113,8 +114,8 @@ func main() {
 	)
 
 	server.AddRoutes(
-		rest.WithMiddleware(
-			jwtMiddleware.Middleware(),
+		rest.WithMiddlewares(
+			[]rest.Middleware{tenantMiddleware.Middleware(), jwtMiddleware.Middleware()},
 			rest.Route{
 				Method:  http.MethodGet,
 				Path:    "/api/platform/tenant/:id",
@@ -124,8 +125,8 @@ func main() {
 	)
 
 	server.AddRoutes(
-		rest.WithMiddleware(
-			jwtMiddleware.Middleware(),
+		rest.WithMiddlewares(
+			[]rest.Middleware{tenantMiddleware.Middleware(), jwtMiddleware.Middleware()},
 			rest.Route{
 				Method:  http.MethodPut,
 				Path:    "/api/platform/tenant/status",
@@ -135,8 +136,8 @@ func main() {
 	)
 
 	server.AddRoutes(
-		rest.WithMiddleware(
-			jwtMiddleware.Middleware(),
+		rest.WithMiddlewares(
+			[]rest.Middleware{tenantMiddleware.Middleware(), jwtMiddleware.Middleware()},
 			rest.Route{
 				Method:  http.MethodDelete,
 				Path:    "/api/platform/tenant/:id",

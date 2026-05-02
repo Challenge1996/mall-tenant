@@ -65,6 +65,7 @@ func (l *LoginLogic) Login(req *LoginReq) (*LoginResp, error) {
 
 	token, err := utils.GenerateToken(
 		admin.Id,
+		"",
 		l.svcCtx.Config.Auth.AccessSecret,
 		l.svcCtx.Config.Auth.AccessExpire,
 	)
