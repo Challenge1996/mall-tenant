@@ -33,6 +33,12 @@ func main() {
 		Handler: handler.LoginHandler(ctx),
 	})
 
+	server.AddRoute(rest.Route{
+		Method:  http.MethodPost,
+		Path:    "/api/tenant/login",
+		Handler: handler.SubAccountLoginHandler(ctx),
+	})
+
 	jwtMiddleware := middleware.NewJwtMiddleware(c.Auth.AccessSecret)
 	tenantMiddleware := middleware.NewTenantMiddleware(c.Auth.AccessSecret)
 

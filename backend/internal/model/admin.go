@@ -30,6 +30,7 @@ type (
 		Avatar      sql.NullString `db:"avatar"`
 		Phone       sql.NullString `db:"phone"`
 		Email       sql.NullString `db:"email"`
+		RoleId      sql.NullInt64  `db:"role_id"`
 		Status      int64          `db:"status"`
 		LastLoginAt sql.NullTime   `db:"last_login_at"`
 		LastLoginIp sql.NullString `db:"last_login_ip"`
@@ -43,7 +44,7 @@ type (
 )
 
 const (
-	adminRows = "`id`, `username`, `password`, `nickname`, `avatar`, `phone`, `email`, `status`, `last_login_at`, `last_login_ip`, `created_at`, `updated_at`"
+	adminRows = "`id`, `username`, `password`, `nickname`, `avatar`, `phone`, `email`, `role_id`, `status`, `last_login_at`, `last_login_ip`, `created_at`, `updated_at`"
 )
 
 type defaultAdminModel struct {
@@ -65,8 +66,8 @@ func NewAdminModel(conn sqlx.SqlConn) AdminModel {
 }
 
 func (m *defaultAdminModel) Insert(ctx context.Context, data *Admin) (sql.Result, error) {
-	query := fmt.Sprintf("insert into %s (%s) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", m.table, adminRows)
-	return m.conn.ExecCtx(ctx, query, data.Id, data.Username, data.Password, data.Nickname, data.Avatar, data.Phone, data.Email, data.Status, data.LastLoginAt, data.LastLoginIp, data.CreatedAt, data.UpdatedAt)
+	query := fmt.Sprintf("insert into %s (%s) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", m.table, adminRows)
+	return m.conn.ExecCtx(ctx, query, data.Id, data.Username, data.Password, data.Nickname, data.Avatar, data.Phone, data.Email, data.RoleId, data.Status, data.LastLoginAt, data.LastLoginIp, data.CreatedAt, data.UpdatedAt)
 }
 
 func (m *defaultAdminModel) FindOne(ctx context.Context, id int64) (*Admin, error) {

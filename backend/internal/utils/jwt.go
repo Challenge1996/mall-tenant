@@ -11,15 +11,27 @@ type JwtToken struct {
 	ExpiresIn int64
 }
 
-func GenerateToken(userId int64, tenantId string, secret string, expireSeconds int64) (*JwtToken, error) {
+type AccountType string
+
+const (
+	AccountTypePlatform   AccountType = "platform"
+	AccountTypeSubAccount AccountType = "sub_account"
+)
+
+func GenerateToken(userId int64, tenantId string, accountType AccountType, roleId *int64, secret string, expireSeconds int64) (*JwtToken, error) {
 	now := time.Now().Unix()
 	expiresAt := now + expireSeconds
 
 	claims := jwt.MapClaims{
-		"userId":   userId,
-		"tenantId": tenantId,
-		"exp":      expiresAt,
-		"iat":      now,
+		"userId":      userId,
+		"tenantId":    tenantId,
+		"accountType": accountType,
+		"exp":         expiresAt,
+		"iat":         now,
+	}
+
+	if roleId != nil {
+		claims["roleId"] = *roleId
 	}
 
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
@@ -32,4 +44,12 @@ func GenerateToken(userId int64, tenantId string, secret string, expireSeconds i
 		Token:     tokenString,
 		ExpiresIn: expireSeconds,
 	}, nil
+}
+
+func GeneratePlatformToken(userId int64, roleId *int64, secret string, expireSeconds int64) (*JwtToken, error) {
+	return GenerateToken(userId, "", AccountTypePlatform, roleId, secret, expireSeconds)
+}
+
+func GenerateSubAccountToken(userId int64, tenantId string, roleId *int64, secret string, expireSeconds int64) (*JwtToken, error) {
+	return GenerateToken(userId, tenantId, AccountTypeSubAccount, roleId, secret, expireSeconds)
 }

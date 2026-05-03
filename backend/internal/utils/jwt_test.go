@@ -12,8 +12,9 @@ func TestGenerateToken_WithTenantId(t *testing.T) {
 	tenantId := "test-tenant-001"
 	secret := "test-secret-key"
 	expireSeconds := int64(86400)
+	roleId := int64(1)
 
-	token, err := GenerateToken(userId, tenantId, secret, expireSeconds)
+	token, err := GenerateToken(userId, tenantId, AccountTypeSubAccount, &roleId, secret, expireSeconds)
 
 	assert.NoError(t, err)
 	assert.NotNil(t, token)
@@ -27,7 +28,7 @@ func TestGenerateToken_EmptyTenantId(t *testing.T) {
 	secret := "test-secret-key"
 	expireSeconds := int64(86400)
 
-	token, err := GenerateToken(userId, tenantId, secret, expireSeconds)
+	token, err := GenerateToken(userId, tenantId, AccountTypePlatform, nil, secret, expireSeconds)
 
 	assert.NoError(t, err)
 	assert.NotNil(t, token)
@@ -40,8 +41,9 @@ func TestGenerateToken_TokenContainsCorrectClaims(t *testing.T) {
 	tenantId := "test-tenant-002"
 	secret := "test-secret-key"
 	expireSeconds := int64(86400)
+	roleId := int64(2)
 
-	token, err := GenerateToken(userId, tenantId, secret, expireSeconds)
+	token, err := GenerateToken(userId, tenantId, AccountTypeSubAccount, &roleId, secret, expireSeconds)
 	assert.NoError(t, err)
 
 	claims := jwt.MapClaims{}
@@ -60,6 +62,14 @@ func TestGenerateToken_TokenContainsCorrectClaims(t *testing.T) {
 	assert.True(t, ok)
 	assert.Equal(t, tenantId, parsedTenantId)
 
+	parsedAccountType, ok := claims["accountType"].(string)
+	assert.True(t, ok)
+	assert.Equal(t, string(AccountTypeSubAccount), parsedAccountType)
+
+	parsedRoleId, ok := claims["roleId"].(float64)
+	assert.True(t, ok)
+	assert.Equal(t, float64(roleId), parsedRoleId)
+
 	_, ok = claims["exp"].(float64)
 	assert.True(t, ok)
 
@@ -73,7 +83,7 @@ func TestGenerateToken_EmptyTenantIdClaim(t *testing.T) {
 	secret := "test-secret-key"
 	expireSeconds := int64(86400)
 
-	token, err := GenerateToken(userId, tenantId, secret, expireSeconds)
+	token, err := GenerateToken(userId, tenantId, AccountTypePlatform, nil, secret, expireSeconds)
 	assert.NoError(t, err)
 
 	claims := jwt.MapClaims{}
@@ -87,6 +97,10 @@ func TestGenerateToken_EmptyTenantIdClaim(t *testing.T) {
 	parsedTenantId, ok := claims["tenantId"].(string)
 	assert.True(t, ok)
 	assert.Equal(t, "", parsedTenantId)
+
+	parsedAccountType, ok := claims["accountType"].(string)
+	assert.True(t, ok)
+	assert.Equal(t, string(AccountTypePlatform), parsedAccountType)
 }
 
 func TestGenerateToken_InvalidSecret(t *testing.T) {
@@ -96,7 +110,7 @@ func TestGenerateToken_InvalidSecret(t *testing.T) {
 	wrongSecret := "wrong-secret-key"
 	expireSeconds := int64(86400)
 
-	token, err := GenerateToken(userId, tenantId, secret, expireSeconds)
+	token, err := GenerateToken(userId, tenantId, AccountTypeSubAccount, nil, secret, expireSeconds)
 	assert.NoError(t, err)
 
 	claims := jwt.MapClaims{}
@@ -105,4 +119,92 @@ func TestGenerateToken_InvalidSecret(t *testing.T) {
 	})
 
 	assert.Error(t, err)
+}
+
+func TestGeneratePlatformToken(t *testing.T) {
+	userId := int64(1)
+	secret := "test-secret-key"
+	expireSeconds := int64(86400)
+	roleId := int64(1)
+
+	token, err := GeneratePlatformToken(userId, &roleId, secret, expireSeconds)
+
+	assert.NoError(t, err)
+	assert.NotNil(t, token)
+	assert.Equal(t, expireSeconds, token.ExpiresIn)
+	assert.NotEmpty(t, token.Token)
+
+	claims := jwt.MapClaims{}
+	parsedToken, err := jwt.ParseWithClaims(token.Token, claims, func(token *jwt.Token) (interface{}, error) {
+		return []byte(secret), nil
+	})
+
+	assert.NoError(t, err)
+	assert.True(t, parsedToken.Valid)
+
+	parsedTenantId, ok := claims["tenantId"].(string)
+	assert.True(t, ok)
+	assert.Equal(t, "", parsedTenantId)
+
+	parsedAccountType, ok := claims["accountType"].(string)
+	assert.True(t, ok)
+	assert.Equal(t, string(AccountTypePlatform), parsedAccountType)
+}
+
+func TestGenerateSubAccountToken(t *testing.T) {
+	userId := int64(1)
+	tenantId := "test-tenant-004"
+	secret := "test-secret-key"
+	expireSeconds := int64(86400)
+	roleId := int64(2)
+
+	token, err := GenerateSubAccountToken(userId, tenantId, &roleId, secret, expireSeconds)
+
+	assert.NoError(t, err)
+	assert.NotNil(t, token)
+	assert.Equal(t, expireSeconds, token.ExpiresIn)
+	assert.NotEmpty(t, token.Token)
+
+	claims := jwt.MapClaims{}
+	parsedToken, err := jwt.ParseWithClaims(token.Token, claims, func(token *jwt.Token) (interface{}, error) {
+		return []byte(secret), nil
+	})
+
+	assert.NoError(t, err)
+	assert.True(t, parsedToken.Valid)
+
+	parsedTenantId, ok := claims["tenantId"].(string)
+	assert.True(t, ok)
+	assert.Equal(t, tenantId, parsedTenantId)
+
+	parsedAccountType, ok := claims["accountType"].(string)
+	assert.True(t, ok)
+	assert.Equal(t, string(AccountTypeSubAccount), parsedAccountType)
+
+	parsedRoleId, ok := claims["roleId"].(float64)
+	assert.True(t, ok)
+	assert.Equal(t, float64(roleId), parsedRoleId)
+}
+
+func TestGenerateToken_NilRoleId(t *testing.T) {
+	userId := int64(1)
+	tenantId := "test-tenant-005"
+	secret := "test-secret-key"
+	expireSeconds := int64(86400)
+
+	token, err := GenerateSubAccountToken(userId, tenantId, nil, secret, expireSeconds)
+
+	assert.NoError(t, err)
+	assert.NotNil(t, token)
+
+	claims := jwt.MapClaims{}
+	parsedToken, err := jwt.ParseWithClaims(token.Token, claims, func(token *jwt.Token) (interface{}, error) {
+		return []byte(secret), nil
+	})
+
+	assert.NoError(t, err)
+	assert.True(t, parsedToken.Valid)
+
+	_, ok := claims["roleId"]
+	assert.False(t, ok)
 }

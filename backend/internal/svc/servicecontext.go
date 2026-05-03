@@ -12,6 +12,10 @@ type ServiceContext struct {
 	AdminModel           model.AdminModel
 	TenantModel          model.TenantModel
 	TenantIdSequenceModel model.TenantIdSequenceModel
+	RoleModel            model.RoleModel
+	PermissionModel      model.PermissionModel
+	RolePermissionModel  model.RolePermissionModel
+	SubAccountModel      model.SubAccountModel
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
@@ -21,5 +25,9 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		AdminModel:           model.NewAdminModel(conn),
 		TenantModel:          model.NewTenantModel(conn),
 		TenantIdSequenceModel: model.NewTenantIdSequenceModel(conn),
+		RoleModel:            model.NewRoleModel(conn),
+		PermissionModel:      model.NewPermissionModel(conn),
+		RolePermissionModel:  model.NewRolePermissionModel(conn),
+		SubAccountModel:      model.NewSubAccountModel(conn),
 	}
 }

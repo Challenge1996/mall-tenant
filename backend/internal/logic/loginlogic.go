@@ -63,9 +63,14 @@ func (l *LoginLogic) Login(req *LoginReq) (*LoginResp, error) {
 		}, nil
 	}
 
-	token, err := utils.GenerateToken(
+	var roleId *int64
+	if admin.RoleId.Valid {
+		roleId = &admin.RoleId.Int64
+	}
+
+	token, err := utils.GeneratePlatformToken(
 		admin.Id,
-		"",
+		roleId,
 		l.svcCtx.Config.Auth.AccessSecret,
 		l.svcCtx.Config.Auth.AccessExpire,
 	)
